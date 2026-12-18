@@ -9,9 +9,21 @@
 <body>	
 	<script>
 		function secondHighest(arr) {
-			//Write your code here
-			
-		}
+  let highest = -Infinity;
+  let second = -Infinity;
+
+  for (let i = 0; i < arr.length; i++) {
+    const num = Number(arr[i]);
+    if (num > highest) {
+      second = highest;
+      highest = num;
+    } else if (num > second && num < highest) {
+      second = num;
+    }
+  }
+
+  return second;
+}
 
 		function Main() {
 			var n = prompt("Enter the number of elements");
